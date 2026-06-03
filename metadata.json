@@ -1,0 +1,6 @@
+{
+  "name": "Codexa Agency Application Portal",
+  "description": "A 3D cinematic application journey for the Codexa Agency Free Developer Internship Program, featuring a futuristic train ride aesthetic, real-time code streaming, and a comprehensive admin screening dashboard.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

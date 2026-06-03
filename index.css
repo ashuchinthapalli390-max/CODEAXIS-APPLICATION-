@@ -1,0 +1,169 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;700&family=Space+Grotesk:wght@400;500;600;700&display=swap');
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+}
+
+@layer base {
+  body {
+    background-color: #030303;
+    color: #f3f4f6;
+    font-family: var(--font-sans);
+    overflow-x: hidden;
+  }
+}
+
+/* Custom Holographic Glassmorphism styling */
+.glass-panel {
+  background: rgba(8, 12, 24, 0.75);
+  backdrop-filter: blur(20px);
+  border: 1px solid rgba(6, 182, 212, 0.35);
+  box-shadow: 0 16px 45px 0 rgba(0, 0, 0, 0.75), 
+              inset 0 0 15px rgba(6, 182, 212, 0.15);
+}
+
+.glass-panel-accent {
+  background: rgba(12, 8, 20, 0.8);
+  backdrop-filter: blur(20px);
+  border: 1px solid rgba(244, 63, 94, 0.35);
+  box-shadow: 0 12px 36px 0 rgba(244, 63, 94, 0.08),
+              inset 0 0 15px rgba(244, 63, 94, 0.12);
+}
+
+/* Cinematic Holographic Glass and Depth styles */
+.cinematic-glass {
+  background: radial-gradient(circle at 50% 0%, rgba(15, 23, 42, 0.8), rgba(8, 10, 21, 0.92));
+  backdrop-filter: blur(24px) saturate(120%);
+  border: 1px solid rgba(6, 182, 212, 0.38);
+  box-shadow: 
+    0 30px 70px -15px rgba(0, 0, 0, 0.95),
+    0 0 30px rgba(6, 182, 212, 0.18),
+    inset 0 1.5px 0 rgba(255, 255, 255, 0.12),
+    inset 0 -1px 25px rgba(6, 182, 212, 0.08);
+  position: relative;
+  overflow: hidden;
+  transition: all 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.cinematic-glass::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: linear-gradient(135deg, rgba(255, 255, 255, 0.04) 0%, rgba(255, 255, 255, 0) 50%, rgba(0, 0, 0, 0.2) 100%);
+  z-index: 1;
+}
+
+/* Subtle cinematic workspace lighting vignettes */
+.cinematic-vignette {
+  background: radial-gradient(circle, rgba(0,0,0,0) 25%, rgba(1, 2, 8, 0.75) 100%);
+  pointer-events: none;
+}
+
+/* Dynamic scanning sweep line animation */
+@keyframes cinematic-sweep {
+  0% { transform: translateY(-110%); opacity: 0; }
+  8% { opacity: 1; }
+  30% { transform: translateY(40%); opacity: 0.9; }
+  60% { transform: translateY(120%); opacity: 0.9; }
+  92% { opacity: 1; }
+  100% { transform: translateY(220%); opacity: 0; }
+}
+
+.cinematic-sweep::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 6px;
+  background: linear-gradient(
+    to bottom, 
+    rgba(6, 182, 212, 0) 0%, 
+    rgba(6, 182, 212, 0.45) 30%, 
+    rgba(6, 182, 212, 0.95) 50%, 
+    rgba(34, 211, 238, 0.45) 70%, 
+    rgba(34, 211, 238, 0) 100%
+  );
+  box-shadow: 0 0 15px rgba(6, 182, 212, 0.6);
+  animation: cinematic-sweep 8s cubic-bezier(0.25, 1, 0.5, 1) infinite;
+  pointer-events: none;
+  z-index: 2;
+}
+
+/* Refractive glass reflection tilt overlay */
+.cinematic-glass-shimmer {
+  background: linear-gradient(
+    115deg, 
+    rgba(255, 255, 255, 0.05) 0%, 
+    rgba(255, 255, 255, 0.01) 40%, 
+    rgba(255, 255, 255, 0) 60%, 
+    rgba(6, 182, 212, 0.02) 80%,
+    rgba(6, 182, 212, 0) 100%
+  );
+}
+
+.holo-glow-blue {
+  box-shadow: 0 0 20px rgba(6, 182, 212, 0.6),
+              inset 0 0 8px rgba(6, 182, 212, 0.4);
+  border-color: rgba(6, 182, 212, 0.5);
+}
+
+.holo-glow-red {
+  box-shadow: 0 0 20px rgba(244, 63, 94, 0.6),
+              inset 0 0 8px rgba(244, 63, 94, 0.4);
+  border-color: rgba(244, 63, 94, 0.5);
+}
+
+.neon-text-blue {
+  text-shadow: 0 0 10px rgba(6, 182, 212, 0.8), 0 0 3px rgba(6, 182, 212, 0.4);
+}
+
+.neon-text-red {
+  text-shadow: 0 0 10px rgba(244, 63, 94, 0.8), 0 0 3px rgba(244, 63, 94, 0.4);
+}
+
+/* Custom Scrolling animation config */
+@keyframes scrollText {
+  0% { transform: translateY(0); }
+  100% { transform: translateY(-50%); }
+}
+
+.scrolling-code {
+  animation: scrollText 30s linear infinite;
+}
+
+/* CRT monitor lines styling for side panels */
+.crt-lines {
+  background: linear-gradient(
+    rgba(18, 16, 16, 0) 50%, 
+    rgba(0, 0, 0, 0.25) 50%
+  ), linear-gradient(
+    90deg,
+    rgba(255, 0, 0, 0.06),
+    rgba(0, 255, 0, 0.02),
+    rgba(0, 0, 255, 0.06)
+  );
+  background-size: 100% 4px, 6px 100%;
+}
+
+/* Scrollbar customization */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: rgba(0, 0, 0, 0.3);
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(59, 130, 246, 0.25);
+  border-radius: 3px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(59, 130, 246, 0.4);
+}
